@@ -1,68 +1,104 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
 body{
   background:#020617;
   color:white;
   font-family:Segoe UI, sans-serif;
-  padding:20px;
+  padding:15px;
 }
 
+/* Heading */
 h1{
   text-align:center;
   margin-bottom:20px;
-  letter-spacing:3px;
+  font-size:22px;
+  letter-spacing:2px;
 }
 
+/* Wrapper for mobile scroll */
+.table-wrapper{
+  width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Periodic table grid */
 .periodic-table{
   display:grid;
-  grid-template-columns:repeat(18, 1fr);
+  grid-template-columns:repeat(18, minmax(60px, 1fr));
   gap:6px;
-  max-width:1500px;
+  min-width:1100px;
   margin:auto;
 }
 
+/* Element box */
 .element{
   background:#1e293b;
-  border-radius:10px;
+  border-radius:6px;
   padding:6px;
   text-align:center;
+  font-size:11px;
   cursor:pointer;
-  transition:0.3s;
 }
 
-.element:hover{
-  transform:scale(1.15);
-  animation:shake .3s linear;
-}
-
-@keyframes shake{
-  0%{transform:translateX(0) scale(1.15)}
-  25%{transform:translateX(-2px) scale(1.15)}
-  50%{transform:translateX(2px) scale(1.15)}
-  75%{transform:translateX(-2px) scale(1.15)}
-  100%{transform:translateX(0) scale(1.15)}
-}
-
+/* Atomic number */
 .element span{
-  font-size:10px;
   display:block;
-  text-align:left;
+  font-size:10px;
+  opacity:0.7;
 }
 
+/* Symbol */
 .element b{
-  font-size:22px;
-}
-
-.element i{
-  font-size:10px;
+  font-size:16px;
   display:block;
 }
 
-.empty{
-  visibility:hidden;
+/* Name */
+.element i{
+  font-size:9px;
+  opacity:0.8;
 }
 
-/* MOBILE */
-@media(max-width:768px){
+/* Empty cells */
+.empty{
+  background:transparent;
+}
+
+/* Colors by type */
+.alkali{background:#7c2d12;}
+.alkaline{background:#92400e;}
+.transition{background:#1d4ed8;}
+.metal{background:#374151;}
+.metalloid{background:#065f46;}
+.nonmetal{background:#14532d;}
+.halogen{background:#4c1d95;}
+.noble{background:#7e22ce;}
+.lanth{background:#78350f;}
+.act{background:#3f6212;}
+.h{background:#0f766e;}
+
+/* Hover effect (desktop) */
+@media (hover:hover){
+  .element:hover{
+    transform:scale(1.1);
+    z-index:2;
+  }
+}
+
+/* Tablet */
+@media (min-width:768px){
+  h1{font-size:28px;}
+  .element{font-size:12px;}
+}
+
+/* Desktop */
+@media (min-width:1024px){
   .periodic-table{
-    grid-template-columns:repeat(6,1fr);
+    min-width:100%;
   }
 }
